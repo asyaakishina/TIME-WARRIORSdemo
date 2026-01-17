@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIME WARRIORS DEMO</title>
+    <style>
+        :root {
+            --primary: #0f0c29;
+            --secondary: #302b63;
+            --accent: #24243e;
+            --neon: #00f7ff;
+            --pink: #ff00aa;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --gray: #333;
+            --light-gray: #eee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.02); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--neon);
+            text-shadow: 0 0 10px var(--neon);
+            margin-bottom: 10px;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            background: var(--pink);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-left: 10px;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--pink);
+            margin-bottom: 10px;
+        }
+
+        .demo-warning {
+            background: rgba(255, 100, 100, 0.2);
+            border: 2px solid #ff6464;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .demo-warning .highlight {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .start-menu {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 0 30px rgba(0,255,255,0.2);
+        }
+
+        .start-menu h2 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .menu-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: var(--light-gray);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(0,255,255,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .start-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .start-btn {
+            padding: 18px 32px;
+            background: linear-gradient(45deg, var(--neon), var(--pink));
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.3);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 247, 255, 0.5);
+            background: linear-gradient(45deg, var(--pink), var(--neon));
+        }
+
+        .start-btn.demo-test {
+            background: linear-gradient(45deg, var(--gold), #ff9900);
+            font-size: 1.3rem;
+            padding: 20px 40px;
+        }
+
+        .start-btn.demo-test:hover {
+            background: linear-gradient(45deg, #ff9900, var(--gold));
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        .demo-limitations {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border-left: 5px solid var(--neon);
+        }
+
+        .game-area {
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,255,255,0.1);
+            min-height: 400px;
+            display: none;
+        }
+
+        .game-area.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--gray);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--pink), var(--neon));
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,255,255,0.1);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .option {
+            padding: 15px;
+            background: var(--accent);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .option:hover {
+            border-color: var(--neon);
+            transform: scale(1.02);
+        }
+
+        .option.correct {
+            background: linear-gradient(to right, var(--gold), var(--pink));
+            color: var(--primary);
+            border-color: var(--gold);
+            animation: correct 0.5s ease-in-out;
+        }
+
+        .option.wrong {
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: var(--white);
+            border-color: #ff416c;
+            animation: wrong 0.5s ease-in-out;
+        }
+
+        @keyframes correct {
+            0% { transform: scale(0.9); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes wrong {
+            0% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .hint {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,255,255,0.1);
+            border-left: 5px solid var(--neon);
+            border-radius: 5px;
+            display: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: var(--neon);
+            color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: var(--pink);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        .back-to-menu {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 24px;
+            background: var(--gray);
+            color: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-menu:hover {
+            background: var(--light-gray);
+            color: var(--primary);
+        }
+
+        .demo-results {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-results h2 {
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .demo-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--neon);
+            margin: 20px 0;
+            text-shadow: 0 0 20px var(--neon);
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--neon);
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px;
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+
+        .buy-full-version {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .buy-full-version:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 65, 108, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .start-btn { padding: 15px 25px; font-size: 1rem; }
+            .options { grid-template-columns: 1fr; }
+            .demo-score { font-size: 3rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏰ TIME WARRIORS <span class="demo-badge">DEMO VERSION</span></h1>
+            <p class="subtitle">Master the Tenses. Conquer Time Expressions.</p>
+        </header>
+
+        <div class="demo-warning">
+            ⚠️ <span class="highlight">ДЕМО-ВЕРСИЯ</span> — ограниченный функционал для тестирования игры. 
+            Полная версия содержит все 13 времён и 100+ выражений!
+        </div>
+
+        <!-- Начальное меню -->
+        <div class="start-menu" id="start-menu">
+            <h2>Демо-версия TIME WARRIORS</h2>
+            <div class="menu-description">
+                <p>Попробуйте демо-версию игры для изучения английских времён!</p>
+                <p>В демо доступны <strong>3 времени</strong> с <strong>15 вопросами</strong>.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="feature-icon">🎮</span>
+                    <h3>Быстрый старт</h3>
+                    <p>Начните играть сразу</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⭐</span>
+                    <h3>3 времени</h3>
+                    <p>Present, Past, Future</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🏆</span>
+                    <h3>Демо-тест</h3>
+                    <p>15 вопросов</p>
+                </div>
+            </div>
+
+            <div class="start-buttons">
+                <button class="start-btn demo-test" id="start-demo-test">
+                    🚀 Начать демо-тест
+                </button>
+            </div>
+
+            <div class="demo-limitations">
+                <h3>🔥 Полная версия включает:</h3>
+                <p>✅ <strong>Все 13 времён</strong> английского языка</p>
+                <p>✅ <strong>100+ временных выражений</strong></p>
+                <p>✅ <strong>Прогресс и статистика</strong></p>
+                <p>✅ <strong>Финальный тест</strong> по всем временам</p>
+                <p>✅ <strong>Сохрание прогресса</strong></p>
+                
+                <a href="#" class="buy-full-version" id="buy-full-btn">
+                    🛒 Купить полную версию
+                </a>
+            </div>
+        </div>
+
+        <!-- Демо-тест -->
+        <div id="demo-test" class="game-area">
+            <div class="progress-bar"><div class="progress-fill" id="demo-progress"></div></div>
+            <div class="stats">
+                <div>Вопрос: <span id="demo-question-number">1</span>/15</div>
+                <div>Правильно: <span id="demo-correct">0</span></div>
+            </div>
+            <div class="question" id="demo-question">Loading...</div>
+            <div class="options" id="demo-options"></div>
+            <div class="hint" id="demo-hint"></div>
+            
+            <div class="demo-results" id="demo-results" style="display: none;">
+                <h2>🎉 Демо-тест завершён!</h2>
+                <div class="demo-score" id="demo-score">0%</div>
+                
+                <div class="result-details">
+                    <div class="result-item">Всего вопросов: <span id="result-total">0</span></div>
+                    <div class="result-item">Правильных ответов: <span id="result-correct">0</span></div>
+                    <div class="result-item">Процент: <span id="result-percentage">0%</span></div>
+                </div>
+                
+                <div style="margin: 30px 0;">
+                    <h3>Как вам демо-версия?</h3>
+                    <p style="margin-bottom: 20px;">Полная версия содержит намного больше!</p>
+                    <button class="btn back-to-menu" id="back-to-menu">Вернуться в меню</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 TIME WARRIORS — <strong>Демо-версия</strong> • Полная версия доступна для покупки</p>
+        </div>
+    </div>
+
+    <script>
+        // ДЕМО ДАННЫЕ - только 3 времени по 5 вопросов
+        const demoExpressions = [
+            // Present Simple (5 вопросов)
+            { 
+                phrase: 'every morning/day/week/month/year/etc.', 
+                hint: 'Used for habits and routines.',
+                correctTense: 'Present Simple',
+                category: 'present'
+            },
+            { 
+                phrase: 'always, usually, often, sometimes, seldom, rarely, hardly ever, never', 
+                hint: 'Adverbs of frequency.',
+                correctTense: 'Present Simple',
+                category: 'present'
+            },
+            { 
+                phrase: 'in the morning/afternoon/evening, at night', 
+                hint: 'Time of day.',
+                correctTense: 'Present Simple',
+                category: 'present'
+            },
+            { 
+                phrase: 'on Mondays/Tuesdays/Wednesdays/etc.', 
+                hint: 'Days of the week.',
+                correctTense: 'Present Simple',
+                category: 'present'
+            },
+            { 
+                phrase: 'if sentences: if, when, as soon as...', 
+                hint: 'Conditional and time clauses.',
+                correctTense: 'Present Simple',
+                category: 'present'
+            },
+            
+            // Past Simple (5 вопросов)
+            { 
+                phrase: 'yesterday', 
+                hint: 'Day before today.',
+                correctTense: 'Past Simple',
+                category: 'past'
+            },
+            { 
+                phrase: 'last night/week/month/year/Monday/etc.', 
+                hint: 'Finished past time.',
+                correctTense: 'Past Simple',
+                category: 'past'
+            },
+            { 
+                phrase: 'two/three/etc. minutes/days/weeks/etc. ago', 
+                hint: 'Time before now.',
+                correctTense: 'Past Simple',
+                category: 'past'
+            },
+            { 
+                phrase: 'the day before yesterday', 
+                hint: 'Two days ago.',
+                correctTense: 'Past Simple',
+                category: 'past'
+            },
+            { 
+                phrase: 'in 2003/etc.', 
+                hint: 'Specific year in the past.',
+                correctTense: 'Past Simple',
+                category: 'past'
+            },
+            
+            // Future Simple (5 вопросов)
+            { 
+                phrase: 'tomorrow', 
+                hint: 'Next day.',
+                correctTense: 'Future Simple',
+                category: 'future'
+            },
+            { 
+                phrase: 'the day after tomorrow', 
+                hint: 'Two days from now.',
+                correctTense: 'Future Simple',
+                category: 'future'
+            },
+            { 
+                phrase: 'next week/month/year/etc.', 
+                hint: 'Following period.',
+                correctTense: 'Future Simple',
+                category: 'future'
+            },
+            { 
+                phrase: 'soon', 
+                hint: 'In a short time.',
+                correctTense: 'Future Simple',
+                category: 'future'
+            },
+            { 
+                phrase: 'in 2 days/five minutes/a week/month/year/etc.', 
+                hint: 'Time from now.',
+                correctTense: 'Future Simple',
+                category: 'future'
+            }
+        ];
+
+        // Все доступные времена для демо
+        const demoTenses = [
+            'Present Simple',
+            'Present Continuous',
+            'Present Perfect',
+            'Past Simple', 
+            'Past Continuous',
+            'Past Perfect',
+            'Future Simple',
+            'Future Continuous',
+            'Future Perfect',
+            'Future Be Going To'
+        ];
+
+        // Переменные для демо
+        let demoQuestions = [];
+        let currentDemoQuestion = 0;
+        let demoCorrectAnswers = 0;
+        let demoTotalQuestions = 15;
+        let gameActive = false;
+
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', () => {
+            // Подготавливаем демо-вопросы
+            prepareDemoQuestions();
+            
+            // Кнопка начала демо-теста
+            document.getElementById('start-demo-test').addEventListener('click', startDemoTest);
+            
+            // Кнопка возврата в меню
+            document.getElementById('back-to-menu').addEventListener('click', showStartMenu);
+            
+            // Кнопка покупки полной версии
+            document.getElementById('buy-full-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('🎉 Спасибо за интерес к полной версии!\n\nПолная версия включает:\n✅ Все 13 времён\n✅ 100+ временных выражений\n✅ Полную статистику\n✅ Сохранение прогресса\n✅ Финальный тест\n\nДля покупки свяжитесь с разработчиком.');
+            });
+        });
+
+        function prepareDemoQuestions() {
+            // Берем все демо-вопросы и перемешиваем
+            demoQuestions = [...demoExpressions];
+            shuffleArray(demoQuestions);
+        }
+
+        function startDemoTest() {
+            // Сброс прогресса
+            currentDemoQuestion = 0;
+            demoCorrectAnswers = 0;
+            
+            // Показываем игровую область
+            document.getElementById('start-menu').style.display = 'none';
+            document.getElementById('demo-test').classList.add('active');
+            document.getElementById('demo-results').style.display = 'none';
+            
+            // Сбрасываем прогресс бар
+            document.getElementById('demo-progress').style.width = '0%';
+            
+            // Показываем первый вопрос
+            showDemoQuestion();
+        }
+
+        function showDemoQuestion() {
+            if (currentDemoQuestion >= demoTotalQuestions) {
+                showDemoResults();
+                return;
+            }
+            
+            const question = demoQuestions[currentDemoQuestion];
+            
+            // Обновляем интерфейс
+            document.getElementById('demo-question').textContent = question.phrase;
+            document.getElementById('demo-hint').textContent = `Подсказка: ${question.hint}`;
+            document.getElementById('demo-hint').style.display = 'none';
+            document.getElementById('demo-question-number').textContent = currentDemoQuestion + 1;
+            document.getElementById('demo-correct').textContent = demoCorrectAnswers;
+            
+            // Обновляем прогресс бар
+            const progress = (currentDemoQuestion / demoTotalQuestions) * 100;
+            document.getElementById('demo-progress').style.width = `${progress}%`;
+            
+            // Генерируем варианты ответов
+            generateDemoOptions(question.correctTense);
+        }
+
+        function generateDemoOptions(correctTense) {
+            // Создаем варианты ответов
+            const wrongTenses = demoTenses.filter(t => t !== correctTense);
+            const wrongOptions = shuffleArray([...wrongTenses]).slice(0, 3);
+            
+            const options = [
+                { text: correctTense, correct: true },
+                ...wrongOptions.map(text => ({ text, correct: false }))
+            ];
+            
+            // Перемешиваем варианты
+            const shuffledOptions = shuffleArray(options);
+            
+            // Отображаем варианты
+            const optionsContainer = document.getElementById('demo-options');
+            optionsContainer.innerHTML = '';
+            
+            shuffledOptions.forEach(opt => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = opt.text;
+                optionDiv.dataset.correct = opt.correct;
+                optionDiv.addEventListener('click', () => checkDemoAnswer(optionDiv));
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function checkDemoAnswer(optionDiv) {
+            if (gameActive) return;
+            gameActive = true;
+            
+            const isCorrect = optionDiv.dataset.correct === 'true';
+            
+            // Очистка предыдущих классов
+            document.querySelectorAll('#demo-options .option').forEach(o => {
+                o.classList.remove('correct', 'wrong');
+            });
+            
+            if (isCorrect) {
+                optionDiv.classList.add('correct');
+                demoCorrectAnswers++;
+                document.getElementById('demo-correct').textContent = demoCorrectAnswers;
+            } else {
+                optionDiv.classList.add('wrong');
+                document.getElementById('demo-hint').style.display = 'block';
+            }
+            
+            setTimeout(() => {
+                currentDemoQuestion++;
+                gameActive = false;
+                showDemoQuestion();
+            }, isCorrect ? 1000 : 2000);
+        }
+
+        function showDemoResults() {
+            const percentage = Math.round((demoCorrectAnswers / demoTotalQuestions) * 100);
+            
+            document.getElementById('demo-results').style.display = 'block';
+            document.getElementById('demo-test').querySelector('.question').style.display = 'none';
+            document.getElementById('demo-test').querySelector('.options').style.display = 'none';
+            
+            // Обновляем прогресс бар
+            document.getElementById('demo-progress').style.width = '100%';
+            
+            // Показываем результаты
+            document.getElementById('demo-score').textContent = `${percentage}%`;
+            document.getElementById('result-total').textContent = demoTotalQuestions;
+            document.getElementById('result-correct').textContent = demoCorrectAnswers;
+            document.getElementById('result-percentage').textContent = `${percentage}%`;
+            
+            // Добавляем оценку
+            let gradeText = '';
+            if (percentage >= 90) gradeText = '⭐ Отлично! Вы эксперт! ⭐';
+            else if (percentage >= 70) gradeText = '🎯 Хороший результат!';
+            else if (percentage >= 50) gradeText = '👍 Неплохо для начала!';
+            else gradeText = '📚 Есть куда расти!';
+            
+            // Добавляем оценку в результаты
+            const resultsDiv = document.getElementById('demo-results');
+            const existingGrade = resultsDiv.querySelector('.grade');
+            if (!existingGrade) {
+                const gradeDiv = document.createElement('div');
+                gradeDiv.className = 'grade';
+                gradeDiv.style.fontSize = '1.5rem';
+                gradeDiv.style.color = 'var(--gold)';
+                gradeDiv.style.margin = '10px 0 30px 0';
+                gradeDiv.innerHTML = gradeText;
+                resultsDiv.querySelector('.demo-score').after(gradeDiv);
+            }
+            
+            // Запускаем конфетти для хороших результатов
+            if (percentage >= 70) {
+                playConfetti();
+            }
+        }
+
+        function showStartMenu() {
+            document.getElementById('start-menu').style.display = 'block';
+            document.getElementById('demo-test').classList.remove('active');
+            document.getElementById('demo-results').style.display = 'none';
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function playConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti';
+            document.body.appendChild(confettiContainer);
+
+            for (let i = 0; i < 50; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = ['#00f7ff', '#ff00aa', '#ffd700'][Math.floor(Math.random() * 3)];
+                piece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confettiContainer.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 3000);
+        }
+
+        // Автозапуск демо через 5 секунд
+        setTimeout(() => {
+            document.getElementById('start-demo-test').style.animation = 'pulse 1s infinite alternate';
+            setTimeout(() => {
+                document.getElementById('start-demo-test').style.animation = '';
+            }, 3000);
+        }, 5000);
+    </script>
+</body>
+</html>
