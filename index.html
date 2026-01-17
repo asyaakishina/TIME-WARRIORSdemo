@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TIME WARRIORS DEMO</title>
     <style>
         :root {
@@ -21,26 +21,41 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            height: 100%;
         }
 
         body {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-attachment: fixed;
             color: var(--white);
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
             overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 100%;
+            width: 100%;
             margin: 0 auto;
+            padding: 0 10px;
         }
 
+        /* Мобильная адаптация для заголовков */
         header {
             text-align: center;
-            padding: 20px;
+            padding: 15px 10px;
             animation: pulse 2s infinite alternate;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         @keyframes pulse {
@@ -49,22 +64,27 @@
         }
 
         h1 {
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
             color: var(--neon);
             text-shadow: 0 0 10px var(--neon);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            line-height: 1.2;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            word-break: break-word;
         }
 
         .demo-badge {
             display: inline-block;
             background: var(--pink);
             color: white;
-            padding: 5px 15px;
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: clamp(0.75rem, 3vw, 0.9rem);
             font-weight: bold;
-            margin-left: 10px;
+            margin-top: 8px;
             animation: blink 1.5s infinite;
+            white-space: nowrap;
         }
 
         @keyframes blink {
@@ -73,20 +93,25 @@
         }
 
         .subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 4vw, 1.2rem);
             color: var(--pink);
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-weight: 500;
         }
 
+        /* Предупреждение для демо */
         .demo-warning {
             background: rgba(255, 100, 100, 0.2);
             border: 2px solid #ff6464;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 15px;
-            margin: 20px auto;
-            max-width: 800px;
+            margin: 15px auto;
+            max-width: 100%;
             text-align: center;
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 3.5vw, 1rem);
+            line-height: 1.4;
+            word-wrap: break-word;
         }
 
         .demo-warning .highlight {
@@ -94,71 +119,107 @@
             font-weight: bold;
         }
 
+        /* Начальное меню */
         .start-menu {
             text-align: center;
-            padding: 40px;
+            padding: 25px 15px;
             background: rgba(0,0,0,0.5);
             border-radius: 20px;
-            margin: 20px auto;
-            max-width: 800px;
+            margin: 15px auto;
+            max-width: 100%;
             box-shadow: 0 0 30px rgba(0,255,255,0.2);
         }
 
         .start-menu h2 {
             color: var(--gold);
             margin-bottom: 20px;
-            font-size: 2rem;
+            font-size: clamp(1.5rem, 6vw, 2rem);
+            line-height: 1.2;
+            word-wrap: break-word;
         }
 
         .menu-description {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 30px;
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            line-height: 1.5;
+            margin-bottom: 25px;
             color: var(--light-gray);
+            text-align: left;
+            padding: 0 10px;
         }
 
+        .menu-description p {
+            margin-bottom: 15px;
+        }
+
+        /* Особенности демо */
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
         }
 
         .feature {
             background: rgba(255,255,255,0.1);
-            padding: 20px;
+            padding: 15px 10px;
             border-radius: 10px;
             text-align: center;
             border: 1px solid rgba(0,255,255,0.2);
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: clamp(2rem, 8vw, 2.5rem);
+            margin-bottom: 8px;
             display: block;
         }
 
+        .feature h3 {
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .feature p {
+            font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+            opacity: 0.9;
+        }
+
+        /* Кнопки */
         .start-buttons {
             display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin: 30px 0;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+            padding: 0 10px;
         }
 
         .start-btn {
-            padding: 18px 32px;
+            padding: clamp(15px, 5vw, 18px) clamp(20px, 6vw, 32px);
             background: linear-gradient(45deg, var(--neon), var(--pink));
             color: var(--primary);
             border: none;
             border-radius: 12px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: clamp(1rem, 4.5vw, 1.2rem);
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
             box-shadow: 0 5px 15px rgba(0, 247, 255, 0.3);
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .start-btn:hover {
@@ -169,30 +230,60 @@
 
         .start-btn.demo-test {
             background: linear-gradient(45deg, var(--gold), #ff9900);
-            font-size: 1.3rem;
-            padding: 20px 40px;
+            font-size: clamp(1.1rem, 5vw, 1.3rem);
+            padding: clamp(16px, 5.5vw, 20px) clamp(25px, 7vw, 40px);
         }
 
-        .start-btn.demo-test:hover {
-            background: linear-gradient(45deg, #ff9900, var(--gold));
-            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
-        }
-
+        /* Ограничения демо */
         .demo-limitations {
-            margin-top: 30px;
-            padding: 20px;
+            margin-top: 25px;
+            padding: 15px;
             background: rgba(255,255,255,0.05);
             border-radius: 10px;
             border-left: 5px solid var(--neon);
+            text-align: left;
         }
 
+        .demo-limitations h3 {
+            font-size: clamp(1.1rem, 4.5vw, 1.3rem);
+            margin-bottom: 15px;
+            color: var(--neon);
+        }
+
+        .demo-limitations p {
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            margin-bottom: 10px;
+            padding-left: 10px;
+            line-height: 1.4;
+        }
+
+        /* Кнопка покупки */
+        .buy-full-version {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: clamp(12px, 4vw, 15px) clamp(20px, 6vw, 30px);
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: clamp(1rem, 4.5vw, 1.1rem);
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        /* Игровая область */
         .game-area {
             background: rgba(0,0,0,0.5);
-            padding: 20px;
+            padding: 20px 15px;
             border-radius: 15px;
             box-shadow: 0 0 30px rgba(0,255,255,0.1);
             min-height: 400px;
             display: none;
+            margin: 0 auto;
+            max-width: 100%;
         }
 
         .game-area.active {
@@ -201,9 +292,9 @@
 
         .progress-bar {
             width: 100%;
-            height: 10px;
+            height: 8px;
             background: var(--gray);
-            border-radius: 5px;
+            border-radius: 4px;
             margin: 20px 0;
             overflow: hidden;
         }
@@ -215,37 +306,78 @@
             transition: width 0.5s ease;
         }
 
-        .question {
-            font-size: 1.5rem;
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-between;
             margin: 20px 0;
-            padding: 20px;
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stats div {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Вопросы */
+        .question {
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            margin: 20px 0;
+            padding: 15px;
             background: rgba(255,255,255,0.1);
             border-radius: 10px;
             text-align: center;
             box-shadow: 0 0 15px rgba(0,255,255,0.1);
+            line-height: 1.4;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
+        /* Варианты ответов */
         .options {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
+            grid-template-columns: 1fr;
+            gap: 12px;
             margin: 20px 0;
         }
 
+        @media (min-width: 480px) {
+            .options {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
         .option {
-            padding: 15px;
+            padding: clamp(12px, 4vw, 15px);
             background: var(--accent);
             border: 2px solid transparent;
             border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s ease;
             text-align: center;
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 4vw, 1.1rem);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.3;
+            user-select: none;
         }
 
-        .option:hover {
-            border-color: var(--neon);
-            transform: scale(1.02);
+        .option:active {
+            transform: scale(0.98);
         }
 
         .option.correct {
@@ -263,17 +395,18 @@
         }
 
         @keyframes correct {
-            0% { transform: scale(0.9); }
-            50% { transform: scale(1.1); }
+            0% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
             100% { transform: scale(1); }
         }
 
         @keyframes wrong {
-            0% { transform: rotate(-5deg); }
-            50% { transform: rotate(5deg); }
-            100% { transform: rotate(0deg); }
+            0% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            100% { transform: translateX(0); }
         }
 
+        /* Подсказки */
         .hint {
             margin-top: 20px;
             padding: 15px;
@@ -281,17 +414,14 @@
             border-left: 5px solid var(--neon);
             border-radius: 5px;
             display: none;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            line-height: 1.4;
+            word-wrap: break-word;
         }
 
-        .stats {
-            display: flex;
-            justify-content: space-between;
-            margin: 20px 0;
-            font-size: 1.1rem;
-        }
-
+        /* Основные кнопки */
         .btn {
-            padding: 12px 24px;
+            padding: clamp(10px, 4vw, 12px) clamp(15px, 5vw, 24px);
             background: var(--neon);
             color: var(--primary);
             border: none;
@@ -299,7 +429,17 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s ease;
-            margin: 10px;
+            margin: 10px 5px;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            min-height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
         }
 
         .btn:hover {
@@ -308,6 +448,7 @@
             box-shadow: 0 0 15px var(--pink);
         }
 
+        /* Кнопка назад */
         .back-to-menu {
             display: block;
             margin: 20px auto;
@@ -319,49 +460,59 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.3s ease;
+            width: 100%;
+            max-width: 250px;
+            font-size: clamp(1rem, 4vw, 1.1rem);
         }
 
-        .back-to-menu:hover {
-            background: var(--light-gray);
-            color: var(--primary);
-        }
-
+        /* Результаты демо */
         .demo-results {
             text-align: center;
-            padding: 40px;
+            padding: 30px 20px;
             background: rgba(0,0,0,0.7);
             border-radius: 20px;
             margin: 20px 0;
+            max-width: 100%;
         }
 
         .demo-results h2 {
             color: var(--gold);
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
             margin-bottom: 20px;
+            line-height: 1.2;
+            word-wrap: break-word;
         }
 
         .demo-score {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 10vw, 4rem);
             font-weight: bold;
             color: var(--neon);
             margin: 20px 0;
             text-shadow: 0 0 20px var(--neon);
+            line-height: 1;
         }
 
+        /* Детали результатов */
         .result-details {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 30px 0;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
         }
 
         .result-item {
             background: rgba(255,255,255,0.1);
-            padding: 15px;
+            padding: 12px 8px;
             border-radius: 10px;
             text-align: center;
+            font-size: clamp(0.9rem, 4vw, 1rem);
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
+        /* Конфетти */
         .confetti {
             position: fixed;
             top: 0;
@@ -374,8 +525,8 @@
 
         .confetti-piece {
             position: absolute;
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             background: var(--neon);
             animation: fall 3s linear forwards;
         }
@@ -386,39 +537,141 @@
             }
         }
 
+        /* Футер */
         .footer {
             text-align: center;
             margin-top: 30px;
-            padding: 10px;
-            font-size: 0.9rem;
+            padding: 10px 5px;
+            font-size: clamp(0.8rem, 3.5vw, 0.9rem);
             color: var(--light-gray);
+            line-height: 1.4;
+            word-wrap: break-word;
         }
 
-        .buy-full-version {
-            background: linear-gradient(45deg, #ff416c, #ff4b2b);
-            color: white;
-            padding: 15px 30px;
-            border-radius: 10px;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 20px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
+        /* Ландшафтная ориентация на мобильных */
+        @media (orientation: landscape) and (max-height: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 0 5px;
+            }
+            
+            .start-menu {
+                padding: 15px 10px;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+                padding: 10px;
+                min-height: 60px;
+            }
+            
+            .option {
+                padding: 10px;
+                min-height: 50px;
+                font-size: 0.9rem;
+            }
+            
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            
+            .feature {
+                min-height: 90px;
+                padding: 10px 5px;
+            }
+            
+            .feature-icon {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
         }
 
-        .buy-full-version:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 65, 108, 0.5);
+        /* Большие телефоны и маленькие планшеты */
+        @media (min-width: 480px) and (max-width: 767px) {
+            .container {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            
+            .options {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            .start-btn { padding: 15px 25px; font-size: 1rem; }
-            .options { grid-template-columns: 1fr; }
-            .demo-score { font-size: 3rem; }
-            .features { grid-template-columns: 1fr; }
+        /* Планшеты */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .container {
+                max-width: 700px;
+            }
+            
+            .start-btn {
+                max-width: 350px;
+            }
+            
+            .options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Десктоп */
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 900px;
+            }
+            
+            body {
+                padding: 30px;
+            }
+            
+            .options {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Адаптация для очень маленьких экранов */
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .demo-badge {
+                padding: 3px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .start-btn {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+            
+            .question {
+                font-size: 1.1rem;
+                padding: 12px;
+            }
+            
+            .option {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+        }
+
+        /* Предотвращение масштабирования текста */
+        @media (max-width: 767px) {
+            html {
+                -webkit-text-size-adjust: none;
+            }
+            
+            body {
+                -webkit-text-size-adjust: none;
+            }
         }
     </style>
 </head>
@@ -487,7 +740,7 @@
                 <div>Вопрос: <span id="demo-question-number">1</span>/15</div>
                 <div>Правильно: <span id="demo-correct">0</span></div>
             </div>
-            <div class="question" id="demo-question">Loading...</div>
+            <div class="question" id="demo-question">Загрузка...</div>
             <div class="options" id="demo-options"></div>
             <div class="hint" id="demo-hint"></div>
             
@@ -503,7 +756,7 @@
                 
                 <div style="margin: 30px 0;">
                     <h3>Как вам демо-версия?</h3>
-                    <p style="margin-bottom: 20px;">Полная версия содержит намного больше!</p>
+                    <p style="margin-bottom: 20px; font-size: clamp(1rem, 4vw, 1.1rem);">Полная версия содержит намного больше!</p>
                     <button class="btn back-to-menu" id="back-to-menu">Вернуться в меню</button>
                 </div>
             </div>
@@ -651,7 +904,44 @@
                 e.preventDefault();
                 alert('🎉 Спасибо за интерес к полной версии!\n\nПолная версия включает:\n✅ Все 13 времён\n✅ 100+ временных выражений\n✅ Полную статистику\n✅ Сохранение прогресса\n✅ Финальный тест\n\nДля покупки свяжитесь с разработчиком.');
             });
+            
+            // Адаптация для мобильных устройств
+            setupMobileAdaptation();
         });
+
+        function setupMobileAdaptation() {
+            // Предотвращаем масштабирование на мобильных
+            document.addEventListener('touchmove', function(e) {
+                if(e.scale !== 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            // Улучшаем обработку касаний на мобильных
+            document.addEventListener('touchstart', function() {}, {passive: true});
+            
+            // Обновляем размеры при изменении ориентации
+            window.addEventListener('resize', handleResize);
+            window.addEventListener('orientationchange', handleResize);
+            
+            handleResize();
+        }
+
+        function handleResize() {
+            // Адаптируем размеры элементов под экран
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+            
+            // Адаптируем размер шрифта для очень маленьких экранов
+            const width = window.innerWidth;
+            if (width < 360) {
+                document.documentElement.style.fontSize = '14px';
+            } else if (width < 768) {
+                document.documentElement.style.fontSize = '15px';
+            } else {
+                document.documentElement.style.fontSize = '16px';
+            }
+        }
 
         function prepareDemoQuestions() {
             // Берем все демо-вопросы и перемешиваем
@@ -722,6 +1012,12 @@
                 optionDiv.textContent = opt.text;
                 optionDiv.dataset.correct = opt.correct;
                 optionDiv.addEventListener('click', () => checkDemoAnswer(optionDiv));
+                optionDiv.addEventListener('touchstart', () => {
+                    optionDiv.style.opacity = '0.8';
+                });
+                optionDiv.addEventListener('touchend', () => {
+                    optionDiv.style.opacity = '1';
+                });
                 optionsContainer.appendChild(optionDiv);
             });
         }
@@ -782,9 +1078,10 @@
             if (!existingGrade) {
                 const gradeDiv = document.createElement('div');
                 gradeDiv.className = 'grade';
-                gradeDiv.style.fontSize = '1.5rem';
+                gradeDiv.style.fontSize = 'clamp(1.2rem, 5vw, 1.5rem)';
                 gradeDiv.style.color = 'var(--gold)';
                 gradeDiv.style.margin = '10px 0 30px 0';
+                gradeDiv.style.lineHeight = '1.3';
                 gradeDiv.innerHTML = gradeText;
                 resultsDiv.querySelector('.demo-score').after(gradeDiv);
             }
