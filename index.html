@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Убрано ограничение масштабирования -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TIME WARRIORS DEMO</title>
     <style>
         :root {
@@ -28,6 +29,9 @@
         html {
             font-size: 16px;
             height: 100%;
+            /* Разрешаем прокрутку */
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         body {
@@ -36,7 +40,9 @@
             color: var(--white);
             min-height: 100vh;
             padding: 15px;
+            /* Разрешаем прокрутку */
             overflow-x: hidden;
+            overflow-y: auto;
             line-height: 1.5;
             -webkit-text-size-adjust: 100%;
             -webkit-font-smoothing: antialiased;
@@ -47,6 +53,8 @@
             width: 100%;
             margin: 0 auto;
             padding: 0 10px;
+            /* Гарантируем, что контейнер не ограничивает высоту */
+            min-height: auto;
         }
 
         /* Мобильная адаптация для заголовков */
@@ -128,6 +136,9 @@
             margin: 15px auto;
             max-width: 100%;
             box-shadow: 0 0 30px rgba(0,255,255,0.2);
+            /* Гарантируем, что меню не ограничивает высоту */
+            min-height: auto;
+            overflow: visible;
         }
 
         .start-menu h2 {
@@ -280,10 +291,14 @@
             padding: 20px 15px;
             border-radius: 15px;
             box-shadow: 0 0 30px rgba(0,255,255,0.1);
-            min-height: 400px;
+            /* Убрано фиксированное min-height */
+            min-height: auto;
             display: none;
             margin: 0 auto;
             max-width: 100%;
+            /* Разрешаем прокрутку внутри игровой области */
+            overflow-y: auto;
+            max-height: 80vh;
         }
 
         .game-area.active {
@@ -473,6 +488,8 @@
             border-radius: 20px;
             margin: 20px 0;
             max-width: 100%;
+            /* Разрешаем прокрутку внутри результатов */
+            overflow-y: auto;
         }
 
         .demo-results h2 {
@@ -546,6 +563,7 @@
             color: var(--light-gray);
             line-height: 1.4;
             word-wrap: break-word;
+            margin-bottom: 20px; /* Добавляем отступ снизу для скролла */
         }
 
         /* Ландшафтная ориентация на мобильных */
@@ -587,6 +605,12 @@
             .feature-icon {
                 font-size: 1.5rem;
                 margin-bottom: 5px;
+            }
+            
+            /* В ландшафтном режиме разрешаем прокрутку */
+            .game-area {
+                max-height: 70vh;
+                overflow-y: auto;
             }
         }
 
@@ -663,14 +687,28 @@
             }
         }
 
-        /* Предотвращение масштабирования текста */
-        @media (max-width: 767px) {
-            html {
-                -webkit-text-size-adjust: none;
+        /* Разрешаем масштабирование текста для доступности */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        /* Улучшенная прокрутка для iOS */
+        .scrollable {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Гарантируем, что body можно прокручивать */
+        @media (max-height: 700px) {
+            body {
+                overflow-y: scroll;
             }
             
-            body {
-                -webkit-text-size-adjust: none;
+            .start-menu, .game-area, .demo-results {
+                margin-bottom: 50px;
             }
         }
     </style>
@@ -905,43 +943,9 @@
                 alert('🎉 Спасибо за интерес к полной версии!\n\nПолная версия включает:\n✅ Все 13 времён\n✅ 100+ временных выражений\n✅ Полную статистику\n✅ Сохранение прогресса\n✅ Финальный тест\n\nДля покупки свяжитесь с разработчиком.');
             });
             
-            // Адаптация для мобильных устройств
-            setupMobileAdaptation();
+            // Убираем обработчик, который блокирует прокрутку
+            // setupMobileAdaptation();
         });
-
-        function setupMobileAdaptation() {
-            // Предотвращаем масштабирование на мобильных
-            document.addEventListener('touchmove', function(e) {
-                if(e.scale !== 1) {
-                    e.preventDefault();
-                }
-            }, { passive: false });
-
-            // Улучшаем обработку касаний на мобильных
-            document.addEventListener('touchstart', function() {}, {passive: true});
-            
-            // Обновляем размеры при изменении ориентации
-            window.addEventListener('resize', handleResize);
-            window.addEventListener('orientationchange', handleResize);
-            
-            handleResize();
-        }
-
-        function handleResize() {
-            // Адаптируем размеры элементов под экран
-            const vh = window.innerHeight * 0.01;
-            document.documentElement.style.setProperty('--vh', `${vh}px`);
-            
-            // Адаптируем размер шрифта для очень маленьких экранов
-            const width = window.innerWidth;
-            if (width < 360) {
-                document.documentElement.style.fontSize = '14px';
-            } else if (width < 768) {
-                document.documentElement.style.fontSize = '15px';
-            } else {
-                document.documentElement.style.fontSize = '16px';
-            }
-        }
 
         function prepareDemoQuestions() {
             // Берем все демо-вопросы и перемешиваем
@@ -1012,12 +1016,6 @@
                 optionDiv.textContent = opt.text;
                 optionDiv.dataset.correct = opt.correct;
                 optionDiv.addEventListener('click', () => checkDemoAnswer(optionDiv));
-                optionDiv.addEventListener('touchstart', () => {
-                    optionDiv.style.opacity = '0.8';
-                });
-                optionDiv.addEventListener('touchend', () => {
-                    optionDiv.style.opacity = '1';
-                });
                 optionsContainer.appendChild(optionDiv);
             });
         }
